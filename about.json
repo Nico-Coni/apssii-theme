@@ -1,5 +1,5 @@
 {
-  "name": "y",
+  "name": "Apssii Homepage",
   "component": true,
   "authors": "Apssii",
   "about_url": "TODO: Put your theme's public repo or Meta topic URL here",
@@ -9,5 +9,7 @@
   "minimum_discourse_version": null,
   "maximum_discourse_version": null,
   "assets": {},
-  "modifiers": {}
+  "modifiers": {
+    "custom_homepage": true
+  }
 }
