@@ -1,6 +1,25 @@
 import Component from "@glimmer/component";
+import { service } from "@ember/service";
+import categoryLink from "discourse/helpers/category-link";
 
 export default class ApssiiHomepage extends Component {
+  @service site;
+
+  get categoryCards() {
+  const categories = this.site.categories ?? [];
+
+  return categories
+    .filter((category) => !category.parentCategory)
+    .map((category) => ({
+      category,
+      subcategories: categories
+        .filter(
+          (subcategory) => subcategory.parentCategory?.id === category.id
+        )
+        .slice(0, 5),
+    }));
+}
+
   <template>
     <div class="apssii-homepage">
       <section class="apssii-hero">
@@ -28,21 +47,17 @@ export default class ApssiiHomepage extends Component {
         <article class="apssii-highlight-card apssii-highlight-card--success">
           <div>
             <p class="apssii-highlight-card__label">S’inspirer</p>
-            <h2>Success stories</h2>
+            <h2>Petites (et grandes !) victoires</h2>
             <p>
               Découvrez les témoignages et les progrès encourageants des
               membres de la communauté.
             </p>
           </div>
 
-          {{!--
-          <a href="/tag/success-story">
+          <a href="/c/vivre-avec-le-sii-habitudes-de-vie/petites-et-grandes-victoires">
             Voir les témoignages
           </a>
-          --}}
-          <p class="apssii-highlight-card--staytune">
-            Dans l'attente de vos success stories ...
-          </p>
+          
         </article>
 
         <article class="apssii-highlight-card apssii-highlight-card--support">
@@ -68,23 +83,6 @@ export default class ApssiiHomepage extends Component {
           <p>
             Retrouvez les discussions selon les sujets qui vous intéressent.
           </p>
-        </div>
-
-        <div class="apssii-category-grid">
-          <a class="apssii-category-card" href="/c/nutrition">
-            <h3>Alimentation</h3>
-            <p>Recettes, régimes alimentaires et expériences personnelles.</p>
-          </a>
-
-          <a class="apssii-category-card" href="/c/habitudes-de-vie">
-            <h3>Habitudes de vie</h3>
-            <p>Sommeil, activité physique, stress et organisation quotidienne.</p>
-          </a>
-
-          <a class="apssii-category-card" href="/c/medical">
-            <h3>Traitements</h3>
-            <p>Médicaments, accompagnements et retours d’expérience.</p>
-          </a>
         </div>
         <div class="apssii-subheader">
             <p class="apssii-subheader__text">
@@ -119,6 +117,29 @@ export default class ApssiiHomepage extends Component {
                     </a>
                 </li>
             </ul>
+        </div>  
+        <div class="apssii-category-grid">
+          {{#each this.categoryCards as |card|}}
+            <article class="apssii-category-card">
+              <h3 class="apssii-category-card__title">
+                {{categoryLink
+                  card.category
+                  extraClasses="apssii-category-card__link"
+                }}
+              </h3>
+
+              <ul class="apssii-category-card__subcategories">
+                {{#each card.subcategories as |subcategory|}}
+                  <li>
+                    {{categoryLink
+                      subcategory
+                      extraClasses="apssii-subcategory-chip"
+                    }}
+                  </li>
+                {{/each}}
+              </ul>
+            </article>
+          {{/each}}
         </div>
       </section>
     </div>
