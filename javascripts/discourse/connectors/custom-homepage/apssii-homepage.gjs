@@ -29,7 +29,7 @@ export default class ApssiiHomepage extends Component {
 
         <p class="apssii-hero__description">
           Un espace bienveillant pour échanger, s’entraider et découvrir les
-          expériences de personnes qui vivent les mêmes difficultés.
+          expériences de personnes qui vivent avec la même maladie.
         </p>
 
         <div class="apssii-hero__actions">
