@@ -157,6 +157,8 @@ margin-bottom: 1.75rem;
 
     h3 {
         margin-top: 0;
+overflow-wrap: anywhere;
+	white-space: normal ;
     }
 
     p {
@@ -169,8 +171,7 @@ margin-bottom: 1.75rem;
 .apssii-category-card__title {
     margin: 0 0 1rem;
     font-size: var(--font-up-2);
-			overflow-wrap: anywhere;
-			white-space: normal ;
+	
 }
 
 .apssii-category-card__link {
