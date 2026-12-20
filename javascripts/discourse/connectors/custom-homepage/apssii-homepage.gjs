@@ -41,6 +41,9 @@ export default class ApssiiHomepage extends Component {
             Explorer les catégories
           </a>
         </div>
+<p class="apssii-hero__description>
+Si vous souhaitez rester anonyme, nous vous encourageons à ne pas partager d’informations personnelles. Si vous souhaitez entrer en contact direct d’autres membres, vous pouvez échanger vos coordonnées en DM
+</p>
       </section>
 
       <section class="apssii-homepage__highlights">
